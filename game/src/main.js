@@ -307,29 +307,39 @@ function poseShot(name) {
     game.state = 'countdown';
     game.countdown = 2.1;
     game.raceTime = 0;
-    const spot = pointAt(START_ARC - 190, 0);
-    game.camera = { x: spot.x + 130, y: spot.y - 30, zoom: 0.98 };
+    const spot = pointAt(START_ARC - 170, 0);
+    game.camera = { x: spot.x + 175, y: spot.y - 36, zoom: 0.94 };
   } else if (name === 'race') {
     game.state = 'race';
     game.raceTime = 24.6;
-    const arcs = [1520, 1585, 1465, 1390, 1640, 1310, 1425, 1240];
-    const lats = [-24, 30, -52, 44, -8, 58, 6, -40];
+    const arcs = [3950, 4020, 3880, 3780, 4100, 3680, 3830, 3730];
+    const lats = [24, -30, 52, -44, 8, -58, -6, 40];
     game.karts.forEach((kart, i) => place(kart, arcs[i], lats[i], 2, 430));
     game.player.item = 'flare';
+    game.player.bestLap = 15.8;
     game.karts[4].boostTime = 1.2;         // BRUNO surging ahead
+    for (let i = 0; i < 16; i++) {
+      const b = game.karts[4];
+      game.particles.push({
+        x: b.x - Math.cos(b.angle) * (36 + i * 5) + (Math.random() - 0.5) * 12,
+        y: b.y - Math.sin(b.angle) * (36 + i * 5) + (Math.random() - 0.5) * 12,
+        vx: 0, vy: 0, life: 0.9, maxLife: 0.9, size: 4 + Math.random() * 5,
+        colour: i % 2 ? '#ffb400' : '#ff5a3c', drag: 1,
+      });
+    }
     game.karts[1].shieldTime = 6;          // MARINA bubbled
-    game.slicks.push({ x: game.player.x - 190, y: game.player.y + 66, age: 3, owner: game.karts[2], wobble: 1 });
-    const flareSpot = pointAt(1562, 8);
-    game.flares.push({ x: flareSpot.x, y: flareSpot.y, angle: flareSpot.angle, speed: 600, target: game.karts[2], owner: game.player, age: 1 });
+    game.slicks.push({ x: game.player.x + 185, y: game.player.y + 58, age: 3, owner: game.karts[2], wobble: 1 });
+    const flareSpot = pointAt(3988, 0);
+    game.flares.push({ x: flareSpot.x, y: flareSpot.y, angle: flareSpot.angle, speed: 600, target: game.karts[1], owner: game.player, age: 1 });
     showBanner('LAP 2/3 — FLARE READY!', '#ff4d6d', 99);
     settle();
-    snapCameraToPlayer(0.92);
-    game.camera.x += 130;
+    snapCameraToPlayer(0.9);
+    game.camera.x -= 60;
   } else if (name === 'drift') {
     game.state = 'race';
     game.raceTime = 36.2;
-    const arcs = [2620, 2705, 2540, 2760, 2465, 2830, 2380, 2905];
-    const lats = [18, -34, 48, 6, -56, 40, 22, -18];
+    const arcs = [2620, 2725, 2520, 2790, 2435, 2860, 2350, 2935];
+    const lats = [18, -38, 52, 2, -58, 44, 26, -22];
     game.karts.forEach((kart, i) => place(kart, arcs[i], lats[i], 2, 455));
     const p = game.player;
     p.drifting = true;
@@ -345,15 +355,16 @@ function poseShot(name) {
         angle: p.angle - i * 0.016, life: 3,
       });
     }
-    for (let i = 0; i < 42; i++) {
+    p.bestLap = 15.4;
+    for (let i = 0; i < 20; i++) {
       game.particles.push({
-        x: p.x - 24 + (Math.random() - 0.5) * 60, y: p.y + (Math.random() - 0.5) * 54,
-        vx: -90 + (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 90,
-        life: 0.8, maxLife: 0.8, size: 4 + Math.random() * 7,
+        x: p.x - 34 + (Math.random() - 0.5) * 46, y: p.y + 16 + (Math.random() - 0.5) * 40,
+        vx: -70 + (Math.random() - 0.5) * 70, vy: (Math.random() - 0.5) * 70,
+        life: 0.8, maxLife: 0.8, size: 3 + Math.random() * 4.5,
         colour: i % 3 ? '#ff8a00' : 'rgba(240,238,230,0.55)', drag: 1.4,
       });
     }
-    showBanner('ORANGE DRIFT BOOST READY!', '#ff8a00', 99);
+    showBanner('DRIFT BOOST READY!', '#ff8a00', 99);
     settle();
     snapCameraToPlayer(0.95);
   } else if (name === 'finish') {

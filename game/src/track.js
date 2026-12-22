@@ -91,7 +91,7 @@ export const SAMPLES = centre.samples;
 export const TRACK_LENGTH = centre.length;
 
 // The start/finish line sits on the harbour straight, part-way along sample 0's run.
-export const START_ARC = 260;
+export const START_ARC = 520;
 
 export function sampleAtArc(arc) {
   const wrapped = ((arc % TRACK_LENGTH) + TRACK_LENGTH) % TRACK_LENGTH;
@@ -174,7 +174,7 @@ export function updateTrackIndex(kart) {
 
 // Item-box rows: arc positions with a spread of lateral offsets. The first row
 // sits just past the start line so the grid shot shows what you are racing for.
-const ITEM_ROW_ARCS = [START_ARC + 330, 1500, 2650, 3850, 5050, 6250];
+const ITEM_ROW_ARCS = [START_ARC + 330, 1500, 2650, 3850, 5050, 5600];
 export function makeItemBoxes() {
   const boxes = [];
   for (const arc of ITEM_ROW_ARCS) {

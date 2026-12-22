@@ -95,6 +95,18 @@ export function driveKart(kart, control, dt, world) {
   kart.speed = forward;
   kart.wheelSpin += forward * dt * 0.09;
 
+  // Boost flame trail: orange sparks streaming off the exhausts.
+  if (kart.boostTime > 0 && Math.random() < 0.92) {
+    world.particles.push({
+      x: kart.x - Math.cos(kart.angle) * 34 + (Math.random() - 0.5) * 14,
+      y: kart.y - Math.sin(kart.angle) * 34 + (Math.random() - 0.5) * 14,
+      vx: -kart.vx * 0.22 + (Math.random() - 0.5) * 60,
+      vy: -kart.vy * 0.22 + (Math.random() - 0.5) * 60,
+      life: 0.42, maxLife: 0.42, size: 4 + Math.random() * 6,
+      colour: Math.random() < 0.5 ? '#ffb400' : '#ff5a3c', drag: 1.8,
+    });
+  }
+
   // --- boost pads ---------------------------------------------------------
   for (const pad of world.pads) {
     if (Math.hypot(kart.x - pad.x, kart.y - pad.y) < pad.r && kart.boostTime < 0.55) {

@@ -149,10 +149,10 @@ export function drawHud(ctx, game) {
     ctx.save();
     ctx.translate(640, 168);
     ctx.scale(scale, scale);
-    ctx.font = `bold 44px ${FONT}`;
-    const w = ctx.measureText(game.banner.text).width + 56;
-    panel(ctx, -w / 2, -38, w, 66, 0.78);
-    text(ctx, game.banner.text, 0, 8, 44, game.banner.colour, 'center');
+    ctx.font = `bold 37px ${FONT}`;
+    const w = ctx.measureText(game.banner.text).width + 52;
+    panel(ctx, -w / 2, -34, w, 60, 0.78);
+    text(ctx, game.banner.text, 0, 7, 37, game.banner.colour, 'center');
     ctx.restore();
   }
 
@@ -215,9 +215,9 @@ export function drawCountdown(ctx, game) {
     ctx.stroke();
   }
   const label = stage === 0 ? 'GO!' : String(stage);
-  text(ctx, label, 640, 330, stage === 0 ? 120 : 104,
+  text(ctx, label, 640, 300, stage === 0 ? 104 : 88,
     stage === 0 ? '#57c84b' : '#ffffff', 'center');
-  text(ctx, `LAP 1/${TOTAL_LAPS} · 8 KARTS · FIRST TO THE FINISH WINS`, 640, 372, 21, '#ffd23c', 'center');
+  text(ctx, `LAP 1/${TOTAL_LAPS} · 8 KARTS · FIRST TO THE FINISH WINS`, 640, 676, 22, '#ffd23c', 'center');
 }
 
 export function drawTitle(ctx, game) {

@@ -107,7 +107,7 @@ function drawStartLine(ctx) {
   ctx.translate(p.x, p.y);
   ctx.rotate(p.angle);
   const cell = 24, cols = 8;
-  for (let r = 0; r < 2; r++) {
+  for (let r = 0; r < 3; r++) {
     for (let c = 0; c < cols; c++) {
       ctx.fillStyle = (r + c) % 2 ? '#1c2430' : '#f7f4ec';
       ctx.fillRect(-cell / 1.4 + r * (cell / 1.4), -TRACK_HALF_WIDTH + c * (TRACK_HALF_WIDTH * 2 / cols),
@@ -122,13 +122,14 @@ function drawStartLine(ctx) {
       ctx.strokeRect(-70 - row * 86 - 30, lat - 24, 60, 48);
     }
   }
-  // Start gantry: two posts and a banner across the track.
+  // Start gantry just past the line, so the chequered strip stays visible.
   ctx.fillStyle = '#2b3a4a';
-  ctx.fillRect(-8, -TRACK_HALF_WIDTH - 34, 16, 30);
-  ctx.fillRect(-8, TRACK_HALF_WIDTH + 4, 16, 30);
+  ctx.fillRect(34, -TRACK_HALF_WIDTH - 34, 16, 30);
+  ctx.fillRect(34, TRACK_HALF_WIDTH + 4, 16, 30);
   ctx.fillStyle = '#ff5a3c';
-  ctx.fillRect(-14, -TRACK_HALF_WIDTH - 6, 28, TRACK_HALF_WIDTH * 2 + 12);
+  ctx.fillRect(28, -TRACK_HALF_WIDTH - 6, 28, TRACK_HALF_WIDTH * 2 + 12);
   ctx.save();
+  ctx.translate(42, 0);
   ctx.rotate(Math.PI / 2);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 21px "Trebuchet MS", sans-serif';
