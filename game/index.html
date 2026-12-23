@@ -5,28 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunset Harbor Grand Prix — Kart Racing</title>
 <style>
+  /* Full-bleed stage: the 1280x720 canvas scales to fit while keeping 16:9. */
   html, body {
-    margin: 0; padding: 0; height: 100%; overflow: hidden;
-    background: #123a4d;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0f3448;
     font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
   }
-  #wrap {
-    position: fixed; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(120% 120% at 50% 0%, #2b6a86 0%, #123a4d 70%);
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(130% 130% at 50% -10%, #2e718e 0%, #0f3448 72%);
   }
   canvas {
     display: block;
     width: min(100vw, calc(100vh * 16 / 9));
     height: min(100vh, calc(100vw * 9 / 16));
-    box-shadow: 0 18px 60px rgba(0,0,0,.55);
     border-radius: 6px;
+    box-shadow: 0 20px 64px rgba(0, 0, 0, 0.55);
     background: #1d5a73;
   }
 </style>
 </head>
 <body>
-<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="stage"><canvas id="game" width="1280" height="720"></canvas></div>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

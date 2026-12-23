@@ -1,8 +1,8 @@
-// Sunset Harbor Grand Prix — hand-in program for the make.fun kart racer
-// bounty. Copies this repository's game/ and screenshots/ into the output
-// directory (/output in the grader, MAKEFUN_OUTPUT_DIR locally) and writes
-// dossier.json with the vendored make.fun library, byte for byte the way
-// the gate rebuilds it. Node standard library only; deterministic output.
+// Hand-in program for the Sunset Harbor Grand Prix kart racer.
+// It copies the repository's game/ tree and screenshots/ into the output
+// folder (/output when graded, MAKEFUN_OUTPUT_DIR when run locally) and
+// writes dossier.json through the vendored make.fun helper. Node standard
+// library only, and the output is byte-for-byte deterministic.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,8 +12,8 @@ import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// The scorer's caps: dossier text budget, screenshot count/size, and the
-// game tree's file/byte/path limits.
+// Caps the scorer enforces: dossier text budget, screenshot count and size,
+// plus the game tree's file-count, total-byte and path-length limits.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -25,10 +25,10 @@ const caps: DossierCaps = {
 mkdirSync(outputDir, { recursive: true });
 cpSync(join(repoRoot, 'game'), join(outputDir, 'game'), { recursive: true });
 
-const shotsSource = join(repoRoot, 'screenshots');
+const shotsDir = join(repoRoot, 'screenshots');
 mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
-if (existsSync(shotsSource)) {
-  cpSync(shotsSource, join(outputDir, 'screenshots'), { recursive: true });
+if (existsSync(shotsDir)) {
+  cpSync(shotsDir, join(outputDir, 'screenshots'), { recursive: true });
 }
 
 writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, caps));
